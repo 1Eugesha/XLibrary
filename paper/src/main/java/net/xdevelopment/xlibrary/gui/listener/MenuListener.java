@@ -8,6 +8,7 @@ import org.bukkit.entity.Player;
 import org.bukkit.event.EventHandler;
 import org.bukkit.event.EventPriority;
 import org.bukkit.event.Listener;
+import org.bukkit.event.inventory.ClickType;
 import org.bukkit.event.inventory.InventoryAction;
 import org.bukkit.event.inventory.InventoryClickEvent;
 import org.bukkit.event.inventory.InventoryCloseEvent;
@@ -35,7 +36,10 @@ public class MenuListener implements Listener {
 
         guard.onMenuClick(event, menu, top);
 
-        if (event.getAction() == InventoryAction.NOTHING || event.getClickedInventory() == null) {
+        // Колесо в выживании приходит как MIDDLE с действием NOTHING - его пропускать нельзя,
+        // иначе onMiddle не сработает нигде, кроме креатива.
+        if ((event.getAction() == InventoryAction.NOTHING && event.getClick() != ClickType.MIDDLE)
+                || event.getClickedInventory() == null) {
             return;
         }
         if (event.getClickedInventory() != top) {
